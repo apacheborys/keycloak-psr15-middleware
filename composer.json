@@ -1,0 +1,95 @@
+{
+    "name": "apacheborys/keycloak-psr15-middleware",
+    "description": "PSR-15 middleware for Keycloak: JWT authentication and the signed events webhook, on keycloak-bridge-core.",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "keycloak",
+        "jwt",
+        "psr-15",
+        "middleware",
+        "webhook"
+    ],
+    "require": {
+        "php": "^8.4",
+        "apacheborys/keycloak-bridge-core": "^0.1",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.0 || ^2.0",
+        "psr/http-server-handler": "^1.0",
+        "psr/http-server-middleware": "^1.0"
+    },
+    "require-dev": {
+        "apacheborys/keycloak-php-client": "^0.8 || ^0.9",
+        "ergebnis/composer-normalize": "^2.59",
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "infection/infection": "^0.35.16",
+        "nyholm/psr7": "^1.8",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^13.5",
+        "psr/cache": "^3.0",
+        "psr/event-dispatcher": "^1.0",
+        "rector/rector": "^2.9",
+        "shipmonk/composer-dependency-analyser": "^1.8",
+        "squizlabs/php_codesniffer": "^4.0"
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/apacheborys/keycloak-bridge-core"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/apacheborys/keycloak-php-client"
+        }
+    ],
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "Apacheborys\\KeycloakPsr15\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Apacheborys\\KeycloakPsr15\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "ergebnis/composer-normalize": true,
+            "infection/extension-installer": false,
+            "php-http/discovery": false,
+            "phpstan/extension-installer": true
+        }
+    },
+    "scripts": {
+        "check": [
+            "@cs:check",
+            "@phpstan",
+            "@rector",
+            "@deps:check",
+            "@test"
+        ],
+        "cs:check": [
+            "php-cs-fixer check --show-progress=none --diff",
+            "phpcs"
+        ],
+        "cs:fix": "php-cs-fixer fix",
+        "deps:check": [
+            "@composer validate --strict --no-check-lock",
+            "@composer normalize --dry-run --no-check-lock --no-update-lock",
+            "@composer audit",
+            "composer-dependency-analyser"
+        ],
+        "phpstan": "phpstan analyse -c phpstan.neon --memory-limit=512M",
+        "rector": "rector process --dry-run",
+        "test": "phpunit",
+        "test:coverage": [
+            "@php -d pcov.enabled=1 vendor/bin/phpunit --coverage-clover build/coverage/clover.xml",
+            "@php scripts/check-coverage.php build/coverage/clover.xml 97"
+        ],
+        "test:mutation": "@php -d pcov.enabled=1 vendor/bin/infection --no-progress --show-mutations=0"
+    }
+}

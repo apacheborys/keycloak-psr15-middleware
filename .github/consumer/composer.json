@@ -1,0 +1,24 @@
+{
+    "name": "apacheborys/psr15-middleware-consumer-test",
+    "description": "Check installation as a dependency with stable transitive packages.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "apacheborys/keycloak-psr15-middleware": "*@dev"
+    },
+    "minimum-stability": "stable",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../.."
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/apacheborys/keycloak-bridge-core"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/apacheborys/keycloak-php-client"
+        }
+    ]
+}
