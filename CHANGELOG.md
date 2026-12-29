@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project are documented in this file. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-29
+
+### Added
+
+- `KeycloakAuthenticationMiddleware` (PSR-15) on keycloak-bridge-core's `JwtRequestAuthenticator`
+  (keycloak-cluster TDD-006 §4.3.1, TASK-077):
+  - an accepted request goes on with the attribute `AcceptedToken::class`;
+  - a refusal answers `{"message": "Authentication failed.", "reason": "<code>"}` as JSON, with the core's status
+    code (401, or 403, 429, 502 and 503 for Keycloak failures; 401 for all when they are hidden), as the Symfony
+    bundle and the Laravel bridge do;
+  - `withIdentity($attribute, $resolve)` also sets an identity of the app's choice; no local user answers
+    `local_user_not_found` (401).
+- `KeycloakWebhookHandler` (PSR-15) on the core's `WebhookRequestHandler` (TDD-006 §4.3.2): the signed events
+  webhook of keycloak-event-delivery, with the body read up to one byte over the 64 KiB bound.
+
+[Unreleased]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.0...HEAD
+[0.1.0]: https://github.com/apacheborys/keycloak-psr15-middleware/releases/tag/0.1.0
