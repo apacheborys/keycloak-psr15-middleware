@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-29
+
 ### Added
 
 - `KeycloakAuthenticationMiddleware` (PSR-15) on keycloak-bridge-core's `JwtRequestAuthenticator`
@@ -17,3 +19,6 @@ All notable changes to this project are documented in this file. The format foll
     `local_user_not_found` (401).
 - `KeycloakWebhookHandler` (PSR-15) on the core's `WebhookRequestHandler` (TDD-006 §4.3.2): the signed events
   webhook of keycloak-event-delivery, with the body read up to one byte over the 64 KiB bound.
+
+[Unreleased]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.0...HEAD
+[0.1.0]: https://github.com/apacheborys/keycloak-psr15-middleware/releases/tag/0.1.0

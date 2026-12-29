@@ -11,7 +11,7 @@ in the demo stand, [keycloak-cluster](https://github.com/apacheborys/keycloak-cl
 
 ## Status
 
-Version 0.1.0 is in development. The package is not on Packagist. Install it from GitHub:
+Released as GitHub tags (latest: 0.1.0). The package is not on Packagist. Install it from GitHub:
 
 ```json
 {
