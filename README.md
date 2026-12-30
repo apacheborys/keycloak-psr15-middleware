@@ -24,7 +24,7 @@ Released as GitHub tags (latest: 0.1.0). The package is not on Packagist. Instal
 }
 ```
 
-Requirements: PHP 8.4, keycloak-bridge-core ^0.1, `psr/http-server-middleware`, `psr/http-factory`,
+Requirements: PHP 8.4, keycloak-bridge-core ^0.1 or ^0.2, `psr/http-server-middleware`, `psr/http-factory`,
 `psr/http-message`.
 
 ## Authentication

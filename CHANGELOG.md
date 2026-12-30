@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- Accepts keycloak-bridge-core 0.2 as well as 0.1 (`^0.1 || ^0.2`), so it installs next to the Yii3 bridge,
+  which builds on the core 0.2's `BridgeServices` (keycloak-cluster TDD-006 §4.6). No code changed.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added
