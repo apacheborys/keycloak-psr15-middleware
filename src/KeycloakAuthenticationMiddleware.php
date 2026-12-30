@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Apacheborys\KeycloakPsr15;
 
 use Apacheborys\KeycloakBridgeCore\Jwt\AcceptedToken;
+use Apacheborys\KeycloakBridgeCore\Jwt\FailureReason;
 use Apacheborys\KeycloakBridgeCore\Jwt\JwtAuthenticationFailure;
 use Apacheborys\KeycloakBridgeCore\Jwt\JwtRequestAuthenticator;
 use Closure;
@@ -20,7 +21,8 @@ use Psr\Http\Server\RequestHandlerInterface;
 /**
  * Accepts a request with a Keycloak access token, or answers the refusal as the Symfony bundle and the Laravel
  * bridge do: `{"message": "Authentication failed.", "reason": "<code>"}` with the core's status code
- * (keycloak-cluster TDD-006 §4.3.1).
+ * (keycloak-cluster TDD-006 §4.3.1). A request without a bearer token gets `{"message": "Authentication
+ * required."}` (401), as their entry point and guard answer it.
  *
  * An accepted request goes on with the attribute `AcceptedToken::class`. withIdentity() also sets an identity of
  * the app's choice. The core's authenticator logs refusals (reason and token fingerprint, never the token), so
@@ -73,6 +75,15 @@ final readonly class KeycloakAuthenticationMiddleware implements MiddlewareInter
                 $request->hasHeader('Authorization') ? $request->getHeaderLine('Authorization') : null,
             );
         } catch (JwtAuthenticationFailure $failure) {
+            if ($failure->getReason() === FailureReason::TokenNotProvided) {
+                return JsonResponse::create(
+                    $this->responseFactory,
+                    $this->streamFactory,
+                    401,
+                    ['message' => 'Authentication required.'],
+                );
+            }
+
             return $this->refuse(
                 $failure->getReason()->value,
                 $failure->statusCode($this->exposeInfrastructureFailureStatus),

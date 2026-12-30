@@ -56,8 +56,6 @@ final class KeycloakAuthenticationMiddlewareTest extends TestCase
         $good = 'Bearer ' . Tokens::access();
         $context = new KeycloakErrorContext('GET', 'https://keycloak.test/realms/demo/protocol/openid-connect/certs');
 
-        yield 'no header' => [null, true, FailureReason::TokenNotProvided, 401];
-        yield 'another scheme' => ['Basic dXNlcjpwYXNz', true, FailureReason::TokenNotProvided, 401];
         yield 'not a JWT' => ['Bearer not-a-jwt', true, FailureReason::MalformedToken, 401];
         yield 'another issuer' => [
             'Bearer ' . Tokens::access(['iss' => 'https://evil.test/realms/demo', 'external_user_id' => 'app.1']),
@@ -104,6 +102,29 @@ final class KeycloakAuthenticationMiddlewareTest extends TestCase
 
         self::assertNull($this->next->request, 'a refused request does not go on');
         self::assertRefusal($response, $status, $reason->value);
+    }
+
+    /**
+     * @return iterable<string, array{?string}>
+     */
+    public static function noBearerToken(): iterable
+    {
+        yield 'no header' => [null];
+        yield 'another scheme' => ['Basic dXNlcjpwYXNz'];
+        yield 'an empty bearer' => ['Bearer   '];
+    }
+
+    #[DataProvider('noBearerToken')]
+    public function testNoBearerTokenAsksForAuthenticationAsTheOtherAdapters(?string $header): void
+    {
+        foreach ([true, false] as $expose) {
+            $response = $this->middleware(true, $expose)->process(self::request($header), $this->next);
+
+            self::assertNull($this->next->request, 'a request without a token does not go on');
+            self::assertSame(401, $response->getStatusCode());
+            self::assertSame('application/json', $response->getHeaderLine('Content-Type'));
+            self::assertSame('{"message":"Authentication required."}', (string) $response->getBody());
+        }
     }
 
     #[DataProvider('refusals')]
