@@ -11,7 +11,7 @@ in the demo stand, [keycloak-cluster](https://github.com/apacheborys/keycloak-cl
 
 ## Status
 
-Released as GitHub tags (latest: 0.1.2). The package is not on Packagist. Install it from GitHub:
+Released as GitHub tags (latest: 0.1.3). The package is not on Packagist. Install it from GitHub:
 
 ```json
 {
@@ -24,7 +24,7 @@ Released as GitHub tags (latest: 0.1.2). The package is not on Packagist. Instal
 }
 ```
 
-Requirements: PHP 8.4, keycloak-bridge-core ^0.1 or ^0.2, `psr/http-server-middleware`, `psr/http-factory`,
+Requirements: PHP 8.4, keycloak-bridge-core ^0.1, ^0.2 or ^0.3, `psr/http-server-middleware`, `psr/http-factory`,
 `psr/http-message`.
 
 ## Authentication
@@ -63,6 +63,10 @@ Symfony bundle's entry point and the Laravel guard answer it.
 
 With `exposeInfrastructureFailureStatus: false` every refusal is 401, so a client learns nothing about Keycloak's
 state; the reason is still given.
+
+**While Keycloak is down** the middleware fails closed. A token signed with a key that is already in the cache is
+still accepted. A token whose key is not cached cannot be checked: it gets 401 `token_validation_failed` once the
+HTTP client gives up, so give the PSR-18 client timeouts (the stand measured this, keycloak-cluster TDD-006 §5).
 
 ### Your own user
 
