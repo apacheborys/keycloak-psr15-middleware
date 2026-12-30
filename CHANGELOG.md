@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- Accepts keycloak-bridge-core 0.3 as well (`^0.1 || ^0.2 || ^0.3`), for the Yii3 bridge on the core's scheduled
+  jobs (keycloak-cluster TASK-082). The middleware uses only API that all three have. No code changed.
+
+### Documentation
+
+- The README says what the middleware answers while Keycloak is down (keycloak-cluster post-M7 audit C5).
+
 ## [0.1.2] - 2026-12-30
 
 ### Fixed
