@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-30
+
 ### Changed
 
 - Accepts keycloak-bridge-core 0.2 as well as 0.1 (`^0.1 || ^0.2`), so it installs next to the Yii3 bridge,
@@ -25,5 +27,6 @@ All notable changes to this project are documented in this file. The format foll
 - `KeycloakWebhookHandler` (PSR-15) on the core's `WebhookRequestHandler` (TDD-006 §4.3.2): the signed events
   webhook of keycloak-event-delivery, with the body read up to one byte over the 64 KiB bound.
 
-[Unreleased]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.0...HEAD
+[Unreleased]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.1...HEAD
+[0.1.1]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/apacheborys/keycloak-psr15-middleware/releases/tag/0.1.0
