@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+
+- A request without a bearer token is answered `{"message": "Authentication required."}` (401), as the Symfony
+  bundle and the Laravel bridge answer it. 0.1.0 and 0.1.1 answered `{"message": "Authentication failed.",
+  "reason": "token_not_provided"}`. Found by the stand's three-app parity check (keycloak-cluster TASK-079).
+
 ## [0.1.1] - 2026-12-30
 
 ### Changed

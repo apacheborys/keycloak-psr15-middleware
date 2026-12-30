@@ -48,7 +48,7 @@ A refused request does not reach the next handler. It gets JSON with its reason:
 
 | Status | `reason` |
 |---|---|
-| 401 | `token_not_provided`, `malformed_token`, `unsupported_issuer`, `token_validation_failed`, `identifier_claim_missing`, `keycloak_authentication_failed`, `local_user_not_found` |
+| 401 | `malformed_token`, `unsupported_issuer`, `token_validation_failed`, `identifier_claim_missing`, `keycloak_authentication_failed`, `local_user_not_found` |
 | 403 | `keycloak_authorization_failed` |
 | 429 | `keycloak_rate_limited` |
 | 502 | `keycloak_invalid_response` |
@@ -57,6 +57,9 @@ A refused request does not reach the next handler. It gets JSON with its reason:
 ```json
 {"message": "Authentication failed.", "reason": "token_validation_failed"}
 ```
+
+A request without a bearer token gets `{"message": "Authentication required."}` with 401 and no reason, as the
+Symfony bundle's entry point and the Laravel guard answer it.
 
 With `exposeInfrastructureFailureStatus: false` every refusal is 401, so a client learns nothing about Keycloak's
 state; the reason is still given.
