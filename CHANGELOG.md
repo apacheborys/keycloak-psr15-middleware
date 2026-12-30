@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-30
+
 ### Fixed
 
 - A request without a bearer token is answered `{"message": "Authentication required."}` (401), as the Symfony
@@ -33,6 +35,7 @@ All notable changes to this project are documented in this file. The format foll
 - `KeycloakWebhookHandler` (PSR-15) on the core's `WebhookRequestHandler` (TDD-006 §4.3.2): the signed events
   webhook of keycloak-event-delivery, with the body read up to one byte over the 64 KiB bound.
 
-[Unreleased]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.1...HEAD
+[Unreleased]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.2...HEAD
+[0.1.2]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/apacheborys/keycloak-psr15-middleware/releases/tag/0.1.0
