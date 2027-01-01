@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.4] - 2027-01-01
+
+### Changed
+
+- Accepts keycloak-bridge-core 0.4 and keycloak-php-client 0.10 and 0.11 as well, for the Yii3 bridge's migration
+  (keycloak-cluster TASK-095). The middleware uses only API that all of them have. No code changed.
+
 ## [0.1.3] - 2026-12-30
 
 ### Changed
@@ -46,7 +53,8 @@ All notable changes to this project are documented in this file. The format foll
 - `KeycloakWebhookHandler` (PSR-15) on the core's `WebhookRequestHandler` (TDD-006 §4.3.2): the signed events
   webhook of keycloak-event-delivery, with the body read up to one byte over the 64 KiB bound.
 
-[Unreleased]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.3...HEAD
+[Unreleased]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.4...HEAD
+[0.1.4]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.3...0.1.4
 [0.1.3]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.2...0.1.3
 [0.1.2]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/apacheborys/keycloak-psr15-middleware/compare/0.1.0...0.1.1
