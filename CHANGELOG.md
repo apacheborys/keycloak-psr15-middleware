@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- Accepts keycloak-bridge-core 0.4 and keycloak-php-client 0.10 and 0.11 as well, for the Yii3 bridge's migration
+  (keycloak-cluster TASK-095). The middleware uses only API that all of them have. No code changed.
+
 ## [0.1.3] - 2026-12-30
 
 ### Changed
